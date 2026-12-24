@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>NHARVETH indir</title>
+<meta name="claude:search" content="NHARVETH adlı çevrimiçi rol yapma oyununun indirme sitesi. Ziyaretçi Windows başlatıcısını indirir, kurulum adımlarını, sınıfları ve her sürümde ne eklendiğini görür. Gün batımında bir kale kapısı, altın ve koyu kırmızı renkler. MMORPG tanıtım ve indirme sayfası.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NHARVETH: Külün Ardındaki Krallıklar. Oyunu buradan indir, sonrası kendiliğinden güncellenir.">
+<meta property="og:title" content="NHARVETH: Külün Ardındaki Krallıklar">
+<meta property="og:description" content="Oyunu indir, arkadaşlarınla Valtheron kapısında buluş.">
+<meta property="og:image" content="https://b4r4n55.github.io/nharveth/resim/paylas.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0a11">
+<link rel="icon" href="resim/simge.png">
+<link rel="preload" href="yazi/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="hero" id="basla">
+  <picture><source media="(max-width:700px)" srcset="resim/kale-dar.webp"><img class="back" src="resim/kale.webp" alt="Gün batımında Valtheron kalesinin kapısı ve kapıya bakan bir Demirkıran" fetchpriority="high"></picture>
+  <canvas id="koz" aria-hidden="true"></canvas>
+  <nav aria-label="Sayfa bölümleri">
+    <a href="#kurulum">Kurulum</a><a href="#siniflar">Sınıflar</a><a href="#dunya">Dünya</a><a href="#yenilikler">Yenilikler</a>
+  </nav>
+  <div class="call">
+    <h1><img src="resim/logo.webp" width="1100" height="200" alt="NHARVETH"><span>Külün Ardındaki Krallıklar</span></h1>
+    <p>Kılıcını al, arkadaşlarını topla, kale kapısından çık. Oyunu bir kez indir, yeni sürümler kendiliğinden gelir.</p>
+    <a class="get" href="https://github.com/B4R4N55/nharveth/releases/latest/download/NharvethKur.exe">Oyunu indir</a>
+    <p class="facts"><span id="surum">Ücretsiz ön deneme</span><span id="boyut" hidden></span><span>Windows 10 ve 11, 64 bit</span></p>
+    <p class="phone" hidden>Bu oyun Windows bilgisayarda çalışır. <button id="kopya" type="button">Bağlantıyı kopyala</button></p>
+  </div>
+</header>
+
+<main>
+<section id="kurulum" class="setup">
+  <div class="wide two">
+    <div>
+      <h2>Üç adımda kapıdasın</h2>
+      <ol>
+        <li><b>İndir</b> NharvethKur.exe küçük bir dosyadır, birkaç saniyede iner.</li>
+        <li><b>Kur</b> Dosyayı aç ve KUR düğmesine bas. Oyun iner, masaüstüne NHARVETH simgesi gelir.</li>
+        <li><b>Oyna</b> Hep o simgeden gir. Yeni sürüm varsa yalnız değişen parçaları indirir, sonra oyunu açar.</li>
+      </ol>
+    </div>
+    <img class="shot" src="resim/baslatici.webp" width="960" height="560" loading="lazy" alt="NHARVETH başlatıcısı: solda sürümün yenilikleri, sağda KUR düğmesi">
+  </div>
+  <div class="wide help">
+    <h3>Windows uyarı gösterirse</h3>
+    <p>Bu dosyanın henüz ücretli bir Windows imzası yok. Bu yüzden Windows “Windows kişisel bilgisayarınızı korudu” diyebilir. <b>Ek bilgi</b> yazısına, ardından <b>Yine de çalıştır</b> düğmesine bas. Dosyayı yalnız bu siteden indir.</p>
+  </div>
+</section>
+
+<section id="siniflar" class="roles">
+  <div class="wide">
+    <h2>Dört yol, bir yemin</h2>
+    <ul>
+      <li><img src="resim/demirkiran.webp" loading="lazy" alt=""><h3>Demirkıran</h3><b>Ön saf savaşçı</b><p>Ağır zırhı ve büyük kılıcıyla en önde durur, dostlarını yüreklendirir.</p></li>
+      <li><img src="resim/gecepencesi.webp" loading="lazy" alt=""><h3>Gecepençesi</h3><b>Hızlı suikastçı</b><p>Kapüşonunun altında yüzü görünmez. İki parlayan kılıçla vurur, kaybolur.</p></li>
+      <li><img src="resim/ruhbuken.webp" loading="lazy" alt=""><h3>Ruhbüken</h3><b>Uzaktan büyücü</b><p>Asasıyla düşmana yaklaşmadan savaşır.</p></li>
+      <li><img src="resim/muhurdar.webp" loading="lazy" alt=""><h3>Mühürdar</h3><b>İyileştiren şövalye</b><p>Topuzu ve mührüyle grubunu ayakta tutar.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="blade">
+  <div class="wide two">
+    <video src="resim/sovalye.mp4" muted loop playsinline preload="none" width="960" height="660" aria-label="Gecepençesi yeteneklerini kullanıyor"></video>
+    <div>
+      <h2>Kılıç inerken gece aydınlanır</h2>
+      <p>Gecepençesi'nin altı yeteneği var. Her biri kılıcın ucundan başlar ve kendi izini bırakır.</p>
+      <p>Karakterini kurarken maskesini, kılıç ışığını, zırhını ve kumaşını sen seçersin.</p>
+    </div>
+  </div>
+</section>
+
+<section id="dunya" class="world">
+  <div class="wide">
+    <h2>Valtheron'un surları içinde ve dışında</h2>
+    <div class="views">
+      <figure class="big"><img src="resim/kusbakisi.webp" loading="lazy" width="960" height="600" alt="Valtheron kalesinin kuş bakışı görünüşü"><figcaption><b>Valtheron</b> Herkesin yola çıktığı kale. Demirci, tüccar, sandık ve oyuncu pazarı içeride.</figcaption></figure>
+      <figure><img src="resim/meydan.webp" loading="lazy" width="958" height="598" alt="Kale meydanı ve çeşme"><figcaption><b>Meydan</b> Grubunu kur, takas yap, klanını topla.</figcaption></figure>
+      <figure><img src="resim/harabe.webp" loading="lazy" width="958" height="598" alt="Orman kıyısında yıkık sütunlar"><figcaption><b>Harabeler</b> Surların dışında av ve ganimet bekler. Yere düşeni ilk alan kapar.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="yenilikler" class="news">
+  <div class="wide">
+    <h2>Eklenenler</h2>
+    <div id="liste"><p>Sürüm listesi yükleniyor.</p></div>
+    <button id="hepsi" type="button" hidden>Eski sürümleri göster</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wide">
+    <img src="resim/simge.png" width="72" height="72" alt="" loading="lazy">
+    <p>NHARVETH ön deneme aşamasında. Resimler oyunun kendi modelleriyle hazırlandı, oyundaki görüntü farklı olabilir.</p>
+    <a class="get" href="https://github.com/B4R4N55/nharveth/releases/latest/download/NharvethKur.exe">Oyunu indir</a>
+  </div>
+</footer>
+<script src="sayfa.js"></script>
+</body>
+</html>
