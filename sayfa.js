@@ -26,8 +26,15 @@
   if (still) { film.controls = true; film.preload = 'metadata'; }
   else new IntersectionObserver(([e]) => e.isIntersecting ? film.play().catch(() => film.controls = true) : film.pause(), { threshold: .25 }).observe(film);
 
-  // The opening film stands still for those who asked for less motion, and rests when it is out of sight.
-  const battle = document.querySelector('.hero .back');
-  if (still) { battle.autoplay = false; battle.removeAttribute('autoplay'); battle.pause(); battle.load(); }
-  else new IntersectionObserver(([e]) => e.isIntersecting ? battle.play().catch(() => {}) : battle.pause()).observe(battle);
+  // The opening film always moves, that is baran's wish: whoever wants it to rest has the button for it.
+  const battle = document.querySelector('.hero .back'), rest = $('dur');
+  let halted = false, seen = true;
+  const roll = () => { if (halted || !seen) battle.pause(); else if (battle.paused) battle.play().catch(() => {}); };
+  const say = () => { rest.textContent = battle.paused ? 'Filmi oynat' : 'Filmi durdur'; };
+  battle.addEventListener('play', say); battle.addEventListener('pause', say); say();
+  rest.onclick = () => { halted = !battle.paused; roll(); };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; roll(); }).observe(battle);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) roll(); });
+  // A browser that saves power may refuse to begin by itself; the first touch of the page is then enough.
+  for (const kind of ['pointerdown', 'keydown']) document.addEventListener(kind, e => { if (e.target !== rest) roll(); }, { once: true });
 }
