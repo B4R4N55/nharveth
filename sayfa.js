@@ -22,27 +22,12 @@
   }
 
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const film = document.querySelector('video');
+  const film = document.querySelector('.blade video');
   if (still) { film.controls = true; film.preload = 'metadata'; }
   else new IntersectionObserver(([e]) => e.isIntersecting ? film.play().catch(() => film.controls = true) : film.pause(), { threshold: .25 }).observe(film);
 
-  // Embers over the castle; they rest when the first screen is out of sight.
-  const c = $('koz'), g = c.getContext('2d'); let w, h, on = false, last = 0;
-  const born = low => ({ x: Math.random(), y: low ? 1.05 : Math.random(), v: .02 + Math.random() * .05, r: .7 + Math.random() * 1.8, p: Math.random() * 6 });
-  const sparks = Array.from({ length: 46 }, () => born());
-  const fit = () => { const d = Math.min(2, devicePixelRatio); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); };
-  const draw = t => {
-    if (!on) return; const s = Math.min(.05, (t - last) / 1000); last = t; g.clearRect(0, 0, w, h);
-    sparks.forEach((k, i) => {
-      k.y -= k.v * s; if (k.y < -.05) k = sparks[i] = born(true);
-      const x = (k.x + Math.sin(t / 1900 + k.p) * .012) * w, a = (.45 + .4 * Math.sin(t / 420 + k.p)) * Math.min(1, k.y * 4);
-      g.fillStyle = `rgba(255,150,60,${Math.max(0, a * .25)})`; g.beginPath(); g.arc(x, k.y * h, k.r * 3, 0, 7); g.fill();
-      g.fillStyle = `rgba(255,214,140,${Math.max(0, a)})`; g.beginPath(); g.arc(x, k.y * h, k.r, 0, 7); g.fill();
-    });
-    requestAnimationFrame(draw);
-  };
-  if (!still) {
-    new ResizeObserver(fit).observe(c);
-    new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { last = performance.now(); requestAnimationFrame(draw); } }).observe(c);
-  }
+  // The opening film stands still for those who asked for less motion, and rests when it is out of sight.
+  const battle = document.querySelector('.hero .back');
+  if (still) { battle.autoplay = false; battle.removeAttribute('autoplay'); battle.pause(); battle.load(); }
+  else new IntersectionObserver(([e]) => e.isIntersecting ? battle.play().catch(() => {}) : battle.pause()).observe(battle);
 }
